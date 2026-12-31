@@ -1,0 +1,17 @@
+# 04 — Experience Storyboard
+
+| # | Scene | Mood & Visuals | Interaction | Key Arabic Copy |
+|---|---|---|---|---|
+| 01 | **The Awakening** | Deep midnight canvas, soft golden dust, warm rim spotlight revealing a single photorealistic 3D rose whose petals slowly unfurl. | Primary button `ابدئي الرحلة يا أمي` starts audio, blooms the rose wider, bursts petals, moves camera smoothly forward. | «هناك هدايا لا تُشترى، ومشاعر لا تختصرها الكلمات... وهذه هديتي لأغلى إنسانة في حياتي.» |
+| 02 | **A Name Written in Light** | Swirling golden dust and drifting velvet petals frame the illuminated Arabic calligraphy of the recipient's name with subtle volumetric rays behind. | Gentle pointer parallax; continue button or scroll cue advances into the garden. | **سعاد محمد حسن** / «إلى أمي الغالية، إلى أجمل نعم الله في حياتي.» |
+| 03 | **The Garden of Love** | Lush dark enchanted rose garden: cluster of blooming procedural roses on curved stems with serrated leaves, atmospheric burgundy-gold fog, hovering butterflies, drifting petals. | Touch/click any glowing rose to trigger a golden halo, petal swell, chime tone, and reveal one of 8 heartfelt phrases. Progress chip tracks discovered roses; user can proceed anytime. | 8 phrases: «أنتِ الأمان»، «أنتِ البركة»، «أنتِ الحب الذي لا ينتهي»، «أنتِ أجمل هدايا العمر»، «أنتِ نور حياتي»، «أنتِ دعائي وأمنيتي»، «أنتِ تاج رأسي»، «أحبكِ يا أمي». |
+| 04 | **A Bouquet Beyond Words** | Centerpiece haute-couture spiral bouquet of Royal Rose, Soft Rose Pink, and Warm Ivory roses with eucalyptus greenery, folded parchment wrapping, and satin champagne-gold ribbon & bow. | Drag/touch to gently rotate bouquet, pointer parallax. Button `هذه الورود لكِ يا أمي` releases a rich shower of floating petals and transitions smoothly. | «لو جمعت لكِ كل ورود الأرض، لما أوفيتكِ شيئًا من جميلكِ.» |
+| 05 | **A Letter From My Heart** | Warmly lit floating ivory envelope textured like cotton rag paper, gold filigree border, sculpted deep-burgundy wax seal embossed with a heart/rose motif. | Tap/click seal or button to: 1) crack & lift seal, 2) open triangular flap, 3) slide folded letter upward, 4) unfold & glow, 5) transition into Scene 06. Includes immediate `اقرئي الرسالة كاملة` shortcut. | «رسالة من قلبي إليكِ» |
+| 06 | **The Personal Letter** | Premium editorial warm ivory parchment sheet resting over gentle defocused crimson-and-gold ambience. Floating petals stay far at screen edges so text readability is 100%. | Progressive paragraph reveal with option to show all immediately; natural vertical scrolling; clear button to continue to finale. | Verbatim Arabic letter from `src/content/giftContent.ts` ending with **ابنكِ سهيل ❤️** and **2027**. |
+| 07 | **The Eternal Rose** | Hundreds of instanced velvet rose petals gracefully converge to form a rotating luminous 3D floral heart bathed in golden dust. Illuminated `2027` rests gently above/beside the blessing. | `عيشي اللحظة من جديد` cleanly resets the experience. `احتفظي بالذكرى` renders & downloads a high-resolution personalized Arabic PNG greeting card (with Web Share API on mobile). | **كل عام وأنتِ بخير يا أمي / كل عام وأنتِ أجمل أعوامي / سعاد محمد حسن / ابنكِ سهيل ❤️** + Final Prayer. |
+
+## Navigation & Shortcuts
+- Minimal RTL dot/step indicator lets Mom or family gently revisit any scene.
+- Persistent subtle audio mute/unmute button (never loud, fades smoothly).
+- Persistent accessible `الرسالة` quick link jumps straight to Scene 06 at any moment.
+- Optional reduced-motion toggle honors OS preference automatically and can be switched manually.

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#420F20" stop-opacity="0.95" />
+      <stop offset="60%" stop-color="#190810" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#080609" stop-opacity="1" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#glow)" />
+  <rect x="44" y="44" width="1112" height="542" rx="18" fill="none" stroke="#D4B483" stroke-opacity="0.32" stroke-width="1.5" />
+  <circle cx="600" cy="255" r="70" fill="#A6193C" fill-opacity="0.22" />
+  <text x="600" y="278" text-anchor="middle" fill="#D4B483" font-family="serif" font-size="88">2027</text>
+  <text x="600" y="362" text-anchor="middle" fill="#FFF5E8" font-family="serif" font-size="38">هدية خاصة بمناسبة العام الجديد</text>
+</svg>

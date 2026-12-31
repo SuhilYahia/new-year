@@ -1,0 +1,69 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Sparkles } from 'lucide-react';
+import { RoseEmblemSVG } from '../../components/layout/FallbackExperience';
+import { MagneticButton } from '../../components/ui/MagneticButton';
+import { GIFT_CONTENT } from '../../content/giftContent';
+import { useExperience } from '../../context/ExperienceContext';
+
+interface AwakeningSceneProps {
+  hasWebGL: boolean;
+}
+
+export const AwakeningScene: React.FC<AwakeningSceneProps> = ({ hasWebGL }) => {
+  const { startJourney, reducedMotion } = useExperience();
+
+  return (
+    <section
+      aria-label="الاستيقاظ"
+      className="safe-top safe-x relative flex min-h-[100dvh] w-full flex-col items-center justify-end pb-24 text-center sm:pb-28"
+    >
+      {/* Lightweight rose centerpiece when WebGL is unavailable */}
+      {!hasWebGL && (
+        <div className="mb-auto mt-auto pt-12">
+          <RoseEmblemSVG className="h-44 w-44 sm:h-56 sm:w-56" />
+        </div>
+      )}
+
+      {/* Soft dark readability veil beneath opening copy */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-80 bg-gradient-to-t from-midnight via-midnight/75 to-transparent"
+      />
+
+      <div className="relative z-10 flex max-w-2xl flex-col items-center gap-6">
+        <motion.div
+          initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reducedMotion ? 0.2 : 1.15, ease: [0.22, 1, 0.36, 1] }}
+          className="space-y-3"
+        >
+          <p className="arabic-readable font-serif text-xl leading-relaxed text-ivory sm:text-2xl md:text-[1.75rem]">
+            {GIFT_CONTENT.awakening.lineOne}
+          </p>
+          <motion.p
+            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reducedMotion ? 0.2 : 1.1, delay: reducedMotion ? 0 : 0.45 }}
+            className="arabic-readable font-serif text-lg leading-relaxed text-rosepink sm:text-xl md:text-2xl"
+          >
+            {GIFT_CONTENT.awakening.lineTwo}
+          </motion.p>
+        </motion.div>
+
+        <motion.div
+          initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reducedMotion ? 0.2 : 0.9, delay: reducedMotion ? 0 : 0.85 }}
+          className="flex flex-col items-center gap-3 pt-1"
+        >
+          <MagneticButton onClick={startJourney} reducedMotion={reducedMotion}>
+            <Sparkles className="h-4 w-4 text-champagne" aria-hidden="true" />
+            <span>{GIFT_CONTENT.awakening.cta}</span>
+          </MagneticButton>
+          <span className="text-xs text-ivory/55">{GIFT_CONTENT.awakening.audioHint}</span>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
