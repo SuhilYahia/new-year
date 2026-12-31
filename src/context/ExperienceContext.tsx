@@ -60,6 +60,10 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   }, []);
 
   useEffect(() => {
+    audioEngine.setSceneMood(sceneId);
+  }, [sceneId]);
+
+  useEffect(() => {
     const onVisibility = () => {
       audioEngine.pauseForVisibility(document.hidden);
     };

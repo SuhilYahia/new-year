@@ -7,6 +7,8 @@ describe('Audio engine safety guards', () => {
   });
 
   it('handles missing Web Audio API gracefully without throwing', () => {
+    expect(() => audioEngine.setSceneMood('finale')).not.toThrow();
+    expect(() => audioEngine.setSceneMood('personal-letter')).not.toThrow();
     expect(() => audioEngine.playChime(1.0)).not.toThrow();
     expect(() => audioEngine.setMuted(true)).not.toThrow();
     expect(() => audioEngine.setMuted(false)).not.toThrow();
