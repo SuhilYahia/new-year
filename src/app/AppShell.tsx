@@ -25,6 +25,7 @@ export const AppShell: React.FC = () => {
   const {
     sceneId,
     reducedMotion,
+    themeMode,
     revealedRoseIndices,
     revealRosePhrase,
     petalBurstTick,
@@ -32,6 +33,7 @@ export const AppShell: React.FC = () => {
     nextScene,
     replayKey,
   } = useExperience();
+  const isLight = themeMode === 'light';
 
   const { preset, isMobile } = useQualityPreset();
   const [webglAvailable, setWebglAvailable] = useState<boolean>(() => detectWebGLSupport());
@@ -81,7 +83,11 @@ export const AppShell: React.FC = () => {
   }, [isGivingBouquet, nextScene, reducedMotion, triggerPetalBurst]);
 
   return (
-    <main className="relative min-h-[100dvh] w-full overflow-x-hidden bg-midnight text-ivory">
+    <main
+      className={`relative min-h-[100dvh] w-full overflow-x-hidden transition-colors duration-500 ${
+        isLight ? 'bg-[#FBF2EA] text-[#3B0D1D]' : 'bg-midnight text-ivory'
+      }`}
+    >
       {/* Background 3D WebGL stage with automatic graceful non-WebGL fallback */}
       {webglAvailable ? (
         <div
@@ -92,13 +98,23 @@ export const AppShell: React.FC = () => {
               sceneId === 'rose-garden' || sceneId === 'bouquet' ? 'auto' : 'none',
           }}
         >
-          <ErrorBoundary fallback={<AtmosphericFallbackBg />}>
+          <ErrorBoundary fallback={<AtmosphericFallbackBg isLight={isLight} />}>
             <Suspense
               fallback={
-                <div className="flex h-full w-full items-center justify-center bg-midnight">
+                <div
+                  className={`flex h-full w-full items-center justify-center ${
+                    isLight ? 'bg-[#FBF2EA]' : 'bg-midnight'
+                  }`}
+                >
                   <div className="flex flex-col items-center gap-3 text-center">
                     <span className="h-8 w-8 animate-pulse rounded-full border border-champagne/45 bg-royal/30" />
-                    <p className="text-sm text-champagne/80">{GIFT_CONTENT.controls.loadingText}</p>
+                    <p
+                      className={`text-sm ${
+                        isLight ? 'text-[#7A4452]' : 'text-champagne/80'
+                      }`}
+                    >
+                      {GIFT_CONTENT.controls.loadingText}
+                    </p>
                   </div>
                 </div>
               }
@@ -112,13 +128,14 @@ export const AppShell: React.FC = () => {
                 onRevealRose={revealRosePhrase}
                 petalBurstTick={petalBurstTick}
                 isGivingBouquet={isGivingBouquet}
+                themeMode={themeMode}
                 onContextLost={handleContextLost}
               />
             </Suspense>
           </ErrorBoundary>
         </div>
       ) : (
-        <AtmosphericFallbackBg />
+        <AtmosphericFallbackBg isLight={isLight} />
       )}
 
       {/* Subtle 2D edge petals for envelope, letter, and non-WebGL mode */}

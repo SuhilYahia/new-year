@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { useExperience } from '../../context/ExperienceContext';
 
 interface MagneticButtonProps {
   children: React.ReactNode;
@@ -22,6 +23,8 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   type = 'button',
   reducedMotion = false,
 }) => {
+  const { themeMode } = useExperience();
+  const isLight = themeMode === 'light';
   const ref = useRef<HTMLButtonElement>(null);
   const [offset, setOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
@@ -37,10 +40,16 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
 
   const variantClasses =
     variant === 'primary'
-      ? 'bg-gradient-to-l from-royal via-[#8A1433] to-burgundy text-ivory border border-champagne/55 shadow-[0_12px_40px_rgba(166,25,60,0.34)] hover:border-champagne hover:shadow-[0_16px_48px_rgba(212,180,131,0.28)]'
+      ? isLight
+        ? 'bg-gradient-to-l from-[#A6193C] via-[#8F1534] to-[#5D0F27] text-[#FFF9F2] border border-[#D4B483]/85 shadow-[0_12px_34px_rgba(166,25,60,0.28)] hover:shadow-[0_16px_42px_rgba(166,25,60,0.38)]'
+        : 'bg-gradient-to-l from-royal via-[#8A1433] to-burgundy text-ivory border border-champagne/55 shadow-[0_12px_40px_rgba(166,25,60,0.34)] hover:border-champagne hover:shadow-[0_16px_48px_rgba(212,180,131,0.28)]'
       : variant === 'secondary'
-        ? 'bg-midnight/65 backdrop-blur-md text-ivory border border-champagne/40 hover:border-champagne/80 hover:bg-burgundy/45 shadow-gold'
-        : 'bg-transparent text-ivory/85 border border-ivory/15 hover:border-champagne/45 hover:text-ivory';
+        ? isLight
+          ? 'bg-[#FFF9F2]/85 backdrop-blur-md text-[#3B0D1D] border border-[#B88948]/55 hover:border-[#A6193C]/70 hover:bg-[#FFF3E6] shadow-[0_10px_28px_rgba(66,15,32,0.1)]'
+          : 'bg-midnight/65 backdrop-blur-md text-ivory border border-champagne/40 hover:border-champagne/80 hover:bg-burgundy/45 shadow-gold'
+        : isLight
+          ? 'bg-transparent text-[#3B0D1D]/85 border border-[#3B0D1D]/20 hover:border-[#A6193C]/50 hover:text-[#3B0D1D]'
+          : 'bg-transparent text-ivory/85 border border-ivory/15 hover:border-champagne/45 hover:text-ivory';
 
   return (
     <motion.button

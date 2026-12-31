@@ -96,4 +96,17 @@ describe('Complete interactive Arabic experience (fallback mode)', () => {
       expect(screen.getByText('اكتشفتِ 1 من 8 ورود')).toBeInTheDocument();
     });
   });
+
+  it('toggles cleanly between dark and light theme modes', () => {
+    render(<App />);
+
+    const toLightBtn = screen.getByRole('button', { name: 'الوضع الفاتح' });
+    fireEvent.click(toLightBtn);
+    expect(document.documentElement.dataset.theme).toBe('light');
+
+    const toDarkBtn = screen.getByRole('button', { name: 'الوضع الداكن' });
+    expect(toDarkBtn).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(toDarkBtn);
+    expect(document.documentElement.dataset.theme).toBe('dark');
+  });
 });

@@ -86,6 +86,19 @@ test.describe('For You, Mom — 2027 full seven-scene journey', () => {
       timeout: 8000,
     });
 
+    // Verify Light Mode toggle updates document theme and renders cleanly
+    const lightToggle = page.getByRole('button', { name: 'الوضع الفاتح' });
+    if (await lightToggle.isVisible()) {
+      await lightToggle.click();
+    }
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `test-results/shots/${tag}-01-light-mode.png` });
+
+    // Switch back to Dark Mode cleanly for clean default state
+    await page.getByRole('button', { name: 'الوضع الداكن' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
     expect(pageErrors).toEqual([]);
     const realErrors = consoleErrors.filter((e) => !e.includes('THREE.WebGLRenderer'));
     expect(realErrors).toEqual([]);

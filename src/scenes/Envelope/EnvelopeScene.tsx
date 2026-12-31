@@ -10,7 +10,8 @@ import { audioEngine } from '../../services/audioEngine';
 type EnvelopeStage = 'sealed' | 'breaking' | 'flap-open' | 'unfolding';
 
 export const EnvelopeScene: React.FC = () => {
-  const { setEnvelopeOpened, jumpToLetter, nextScene, reducedMotion } = useExperience();
+  const { setEnvelopeOpened, jumpToLetter, nextScene, reducedMotion, themeMode } = useExperience();
+  const isLight = themeMode === 'light';
   const [stage, setStage] = useState<EnvelopeStage>('sealed');
   const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
   const timersRef = useRef<number[]>([]);
@@ -75,10 +76,18 @@ export const EnvelopeScene: React.FC = () => {
         transition={{ duration: reducedMotion ? 0.2 : 0.8 }}
         className="space-y-2"
       >
-        <h2 className="arabic-readable font-display text-4xl font-bold text-champagne sm:text-5xl">
+        <h2
+          className={`arabic-readable font-display text-4xl font-bold sm:text-5xl ${
+            isLight ? 'text-[#7A1331]' : 'text-champagne'
+          }`}
+        >
           {GIFT_CONTENT.envelope.title}
         </h2>
-        <p className="arabic-readable font-serif text-sm text-ivory/80 sm:text-base">
+        <p
+          className={`arabic-readable font-serif text-sm sm:text-base ${
+            isLight ? 'text-[#5C2A39]' : 'text-ivory/80'
+          }`}
+        >
           {stage === 'sealed'
             ? GIFT_CONTENT.envelope.subtitle
             : GIFT_CONTENT.envelope.openingStatus}
@@ -230,9 +239,16 @@ export const EnvelopeScene: React.FC = () => {
         <button
           type="button"
           onClick={jumpToLetter}
-          className="inline-flex items-center gap-2 rounded-full border border-ivory/20 bg-midnight/50 px-5 py-3 text-xs text-ivory/80 backdrop-blur-md transition hover:border-champagne/60 hover:text-ivory sm:text-sm"
+          className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-xs backdrop-blur-md transition sm:text-sm ${
+            isLight
+              ? 'border-[#B88948]/50 bg-[#FFF9F2]/85 text-[#4B1424] hover:border-[#A6193C]/60 hover:bg-[#FFF2E4]'
+              : 'border-ivory/20 bg-midnight/50 text-ivory/80 hover:border-champagne/60 hover:text-ivory'
+          }`}
         >
-          <BookOpen className="h-3.5 w-3.5 text-champagne" aria-hidden="true" />
+          <BookOpen
+            className={`h-3.5 w-3.5 ${isLight ? 'text-[#9E6E31]' : 'text-champagne'}`}
+            aria-hidden="true"
+          />
           <span>{GIFT_CONTENT.envelope.readImmediatelyCta}</span>
         </button>
       </div>

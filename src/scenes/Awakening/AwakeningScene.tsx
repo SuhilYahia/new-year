@@ -11,7 +11,8 @@ interface AwakeningSceneProps {
 }
 
 export const AwakeningScene: React.FC<AwakeningSceneProps> = ({ hasWebGL }) => {
-  const { startJourney, reducedMotion } = useExperience();
+  const { startJourney, reducedMotion, themeMode } = useExperience();
+  const isLight = themeMode === 'light';
 
   return (
     <section
@@ -25,10 +26,14 @@ export const AwakeningScene: React.FC<AwakeningSceneProps> = ({ hasWebGL }) => {
         </div>
       )}
 
-      {/* Soft dark readability veil beneath opening copy */}
+      {/* Soft readability veil beneath opening copy */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-80 bg-gradient-to-t from-midnight via-midnight/75 to-transparent"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-80 bg-gradient-to-t ${
+          isLight
+            ? 'from-[#FBF2EA] via-[#FBF2EA]/82 to-transparent'
+            : 'from-midnight via-midnight/75 to-transparent'
+        }`}
       />
 
       <div className="relative z-10 flex max-w-2xl flex-col items-center gap-6">
@@ -38,14 +43,20 @@ export const AwakeningScene: React.FC<AwakeningSceneProps> = ({ hasWebGL }) => {
           transition={{ duration: reducedMotion ? 0.2 : 1.15, ease: [0.22, 1, 0.36, 1] }}
           className="space-y-3"
         >
-          <p className="arabic-readable font-serif text-xl leading-relaxed text-ivory sm:text-2xl md:text-[1.75rem]">
+          <p
+            className={`arabic-readable font-serif text-xl leading-relaxed sm:text-2xl md:text-[1.75rem] ${
+              isLight ? 'text-[#3B0D1D]' : 'text-ivory'
+            }`}
+          >
             {GIFT_CONTENT.awakening.lineOne}
           </p>
           <motion.p
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reducedMotion ? 0.2 : 1.1, delay: reducedMotion ? 0 : 0.45 }}
-            className="arabic-readable font-serif text-lg leading-relaxed text-rosepink sm:text-xl md:text-2xl"
+            className={`arabic-readable font-serif text-lg leading-relaxed sm:text-xl md:text-2xl ${
+              isLight ? 'text-[#92173A]' : 'text-rosepink'
+            }`}
           >
             {GIFT_CONTENT.awakening.lineTwo}
           </motion.p>
@@ -61,7 +72,9 @@ export const AwakeningScene: React.FC<AwakeningSceneProps> = ({ hasWebGL }) => {
             <Sparkles className="h-4 w-4 text-champagne" aria-hidden="true" />
             <span>{GIFT_CONTENT.awakening.cta}</span>
           </MagneticButton>
-          <span className="text-xs text-ivory/55">{GIFT_CONTENT.awakening.audioHint}</span>
+          <span className={`text-xs ${isLight ? 'text-[#6A3B48]/80' : 'text-ivory/55'}`}>
+            {GIFT_CONTENT.awakening.audioHint}
+          </span>
         </motion.div>
       </div>
     </section>

@@ -6,7 +6,8 @@ import { GIFT_CONTENT } from '../../content/giftContent';
 import { useExperience } from '../../context/ExperienceContext';
 
 export const PersonalLetterScene: React.FC = () => {
-  const { nextScene, reducedMotion } = useExperience();
+  const { nextScene, reducedMotion, themeMode } = useExperience();
+  const isLight = themeMode === 'light';
   const paragraphs = GIFT_CONTENT.personalLetter.paragraphs;
 
   const [visibleCount, setVisibleCount] = useState<number>(() =>
@@ -38,7 +39,9 @@ export const PersonalLetterScene: React.FC = () => {
       {/* Subtle scrim isolating warm ivory letter for effortless reading */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-midnight/45 backdrop-blur-[2px]"
+        className={`pointer-events-none fixed inset-0 z-0 backdrop-blur-[2px] ${
+          isLight ? 'bg-[#F3DDD9]/55' : 'bg-midnight/45'
+        }`}
       />
 
       <motion.article

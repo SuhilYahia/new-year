@@ -5,7 +5,7 @@ import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
 import gsap from 'gsap';
 import * as THREE from 'three';
 import { ANIMATION_TIMINGS, CAMERA_KEYFRAMES, PALETTE } from '../../config/experienceConfig';
-import type { QualityPreset, SceneId } from '../../types/experience';
+import type { QualityPreset, SceneId, ThemeMode } from '../../types/experience';
 import { GoldenDust } from './GoldenDust';
 import { InstancedPetalSystem } from './InstancedPetalSystem';
 import { LuxuryBouquet3D } from './LuxuryBouquet3D';
@@ -21,6 +21,7 @@ interface SceneCanvasProps {
   onRevealRose: (index: number) => void;
   petalBurstTick: number;
   isGivingBouquet: boolean;
+  themeMode: ThemeMode;
   onContextLost: () => void;
 }
 
@@ -94,6 +95,7 @@ const SceneWorld: React.FC<{
   onRevealRose: (index: number) => void;
   petalBurstTick: number;
   isGivingBouquet: boolean;
+  isLight: boolean;
 }> = ({
   sceneId,
   preset,
@@ -103,38 +105,67 @@ const SceneWorld: React.FC<{
   onRevealRose,
   petalBurstTick,
   isGivingBouquet,
+  isLight,
 }) => {
   const showAwakeningRose = sceneId === 'awakening' || sceneId === 'name-reveal';
   const showGarden = sceneId === 'rose-garden';
   const showBouquet = sceneId === 'bouquet';
 
+  const bgColor = isLight
+    ? sceneId === 'rose-garden'
+      ? '#F6E5E6'
+      : '#FBF2EA'
+    : PALETTE.midnight;
+  const fogColor = isLight
+    ? sceneId === 'rose-garden'
+      ? '#F3DDDF'
+      : '#F8EAE4'
+    : sceneId === 'rose-garden'
+      ? '#18080F'
+      : '#0B0609';
+
   return (
     <>
-      <color attach="background" args={[PALETTE.midnight]} />
-      <fogExp2 attach="fog" args={[sceneId === 'rose-garden' ? '#18080F' : '#0B0609', 0.068]} />
+      <color attach="background" args={[bgColor]} />
+      <fogExp2 attach="fog" args={[fogColor, isLight ? 0.048 : 0.068]} />
 
       <CameraRig sceneId={sceneId} isMobile={isMobile} reducedMotion={reducedMotion} />
 
-      {/* Cinematic warm-champagne & deep-burgundy three-point lighting */}
-      <ambientLight intensity={sceneId === 'personal-letter' ? 0.25 : 0.34} color="#FFE9DC" />
-      <hemisphereLight args={['#F2D7C9', '#2E0A17', 0.55]} />
+      {/* Cinematic lighting tailored for Midnight Velvet Dark or Pearl Atelier Light */}
+      <ambientLight
+        intensity={isLight ? 0.72 : sceneId === 'personal-letter' ? 0.25 : 0.34}
+        color={isLight ? '#FFF8F2' : '#FFE9DC'}
+      />
+      <hemisphereLight
+        args={[isLight ? '#FFFDF9' : '#F2D7C9', isLight ? '#E8C6C8' : '#2E0A17', isLight ? 0.85 : 0.55]}
+      />
 
       {/* Key warm spotlight sculpting velvet rose petals */}
       <spotLight
         position={[3.4, 5.2, 4.6]}
         angle={0.48}
         penumbra={0.85}
-        intensity={sceneId === 'awakening' ? 42 : 34}
-        color="#FFEAD0"
+        intensity={isLight ? 38 : sceneId === 'awakening' ? 42 : 34}
+        color={isLight ? '#FFF4E6' : '#FFEAD0'}
         castShadow={preset.tier !== 'low'}
         shadow-mapSize={[preset.shadowMapSize, preset.shadowMapSize]}
       />
 
       {/* Deep royal rose rim light from behind-left */}
-      <pointLight position={[-3.8, 2.2, -3.2]} intensity={14} color="#E63963" distance={14} />
+      <pointLight
+        position={[-3.8, 2.2, -3.2]}
+        intensity={isLight ? 9 : 14}
+        color={isLight ? '#F088A2' : '#E63963'}
+        distance={14}
+      />
 
       {/* Delicate champagne fill beneath focal bloom */}
-      <pointLight position={[0.4, -1.8, 2.8]} intensity={6.5} color="#D4B483" distance={10} />
+      <pointLight
+        position={[0.4, -1.8, 2.8]}
+        intensity={isLight ? 5.5 : 6.5}
+        color={isLight ? '#F5DEC4' : '#D4B483'}
+        distance={10}
+      />
 
       {/* Procedural studio softbox environment (zero external HDRI fetches) */}
       <Environment resolution={128} frames={1} environmentIntensity={0.45}>
@@ -186,7 +217,7 @@ const SceneWorld: React.FC<{
             stemHeight={2.6}
             showLeaves
             showDewdrops
-            glowIntensity={sceneId === 'name-reveal' ? 0.34 : 0.24}
+            glowIntensity={isLight ? 0.06 : sceneId === 'name-reveal' ? 0.34 : 0.24}
             reducedMotion={reducedMotion}
           />
         </group>
@@ -200,6 +231,7 @@ const SceneWorld: React.FC<{
           detail={preset.roseSegmentDetail}
           butterflyCount={preset.butterflyCount}
           reducedMotion={reducedMotion}
+          isLight={isLight}
         />
       )}
 
@@ -213,7 +245,7 @@ const SceneWorld: React.FC<{
       )}
 
       {/* Persistent golden dust & GPU-instanced petals (morph into 3D Floral Heart in Scene 07) */}
-      <GoldenDust count={preset.dustCount} reducedMotion={reducedMotion} />
+      <GoldenDust count={preset.dustCount} reducedMotion={reducedMotion} isLight={isLight} />
       <InstancedPetalSystem
         sceneId={sceneId}
         count={preset.heartPetalCount}
@@ -222,7 +254,7 @@ const SceneWorld: React.FC<{
       />
 
       {/* Subtle selective bloom & cinema vignette on capable devices */}
-      {preset.enablePostProcessing && (
+      {preset.enablePostProcessing && !isLight && (
         <EffectComposer multisampling={0}>
           <Bloom
             mipmapBlur
@@ -246,8 +278,10 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
   onRevealRose,
   petalBurstTick,
   isGivingBouquet,
+  themeMode,
   onContextLost,
 }) => {
+  const isLight = themeMode === 'light';
   return (
     <Canvas
       dpr={preset.dpr}
@@ -278,6 +312,7 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
         onRevealRose={onRevealRose}
         petalBurstTick={petalBurstTick}
         isGivingBouquet={isGivingBouquet}
+        isLight={isLight}
       />
     </Canvas>
   );

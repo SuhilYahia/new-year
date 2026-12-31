@@ -52,17 +52,30 @@ export const RoseEmblemSVG: React.FC<{ className?: string }> = ({ className = 'h
 /**
  * Lightweight serene ambient background rendered when WebGL is unavailable or lost.
  */
-export const AtmosphericFallbackBg: React.FC = () => (
+export const AtmosphericFallbackBg: React.FC<{ isLight?: boolean }> = ({ isLight = false }) => (
   <div
     aria-hidden="true"
-    className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+    className="pointer-events-none fixed inset-0 z-0 overflow-hidden transition-all duration-500"
     style={{
-      background:
-        'radial-gradient(circle at 50% 34%, rgba(66, 15, 32, 0.72) 0%, rgba(20, 7, 13, 0.92) 48%, #080609 100%)',
+      background: isLight
+        ? 'radial-gradient(circle at 50% 34%, #FFFBF5 0%, #F7E8E5 52%, #EED5D3 100%)'
+        : 'radial-gradient(circle at 50% 34%, rgba(66, 15, 32, 0.72) 0%, rgba(20, 7, 13, 0.92) 48%, #080609 100%)',
     }}
   >
-    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_20%,rgba(212,180,131,0.12),transparent_48%)]" />
-    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_75%,rgba(166,25,60,0.16),transparent_52%)]" />
+    <div
+      className={
+        isLight
+          ? 'absolute inset-0 bg-[radial-gradient(ellipse_at_25%_20%,rgba(212,180,131,0.22),transparent_48%)]'
+          : 'absolute inset-0 bg-[radial-gradient(ellipse_at_25%_20%,rgba(212,180,131,0.12),transparent_48%)]'
+      }
+    />
+    <div
+      className={
+        isLight
+          ? 'absolute inset-0 bg-[radial-gradient(ellipse_at_78%_75%,rgba(166,25,60,0.08),transparent_52%)]'
+          : 'absolute inset-0 bg-[radial-gradient(ellipse_at_78%_75%,rgba(166,25,60,0.16),transparent_52%)]'
+      }
+    />
     <div className="cinematic-vignette absolute inset-0" />
   </div>
 );

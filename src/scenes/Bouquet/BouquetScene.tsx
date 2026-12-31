@@ -17,7 +17,8 @@ export const BouquetScene: React.FC<BouquetSceneProps> = ({
   isGivingBouquet,
   onGiveBouquet,
 }) => {
-  const { reducedMotion } = useExperience();
+  const { reducedMotion, themeMode } = useExperience();
+  const isLight = themeMode === 'light';
 
   return (
     <section
@@ -31,12 +32,23 @@ export const BouquetScene: React.FC<BouquetSceneProps> = ({
         transition={{ duration: reducedMotion ? 0.2 : 0.85 }}
         className="pointer-events-none relative z-10 flex flex-col items-center gap-1.5"
       >
-        <h2 className="arabic-readable font-display text-4xl font-bold text-champagne sm:text-5xl">
+        <h2
+          className={`arabic-readable font-display text-4xl font-bold sm:text-5xl ${
+            isLight ? 'text-[#7A1331]' : 'text-champagne'
+          }`}
+        >
           {GIFT_CONTENT.bouquet.eyebrow}
         </h2>
         {hasWebGL && (
-          <p className="inline-flex items-center gap-1.5 text-xs text-ivory/65">
-            <Rotate3d className="h-3.5 w-3.5 text-champagne/80" aria-hidden="true" />
+          <p
+            className={`inline-flex items-center gap-1.5 text-xs ${
+              isLight ? 'text-[#6A3B48]' : 'text-ivory/65'
+            }`}
+          >
+            <Rotate3d
+              className={`h-3.5 w-3.5 ${isLight ? 'text-[#9E6E31]' : 'text-champagne/80'}`}
+              aria-hidden="true"
+            />
             <span>{GIFT_CONTENT.bouquet.rotateHint}</span>
           </p>
         )}
@@ -52,7 +64,11 @@ export const BouquetScene: React.FC<BouquetSceneProps> = ({
       {/* Readability gradient scrim at bottom */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-midnight via-midnight/75 to-transparent"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t ${
+          isLight
+            ? 'from-[#FBF2EA] via-[#FBF2EA]/82 to-transparent'
+            : 'from-midnight via-midnight/75 to-transparent'
+        }`}
       />
 
       {/* Message & gift action below the centerpiece bouquet */}
@@ -61,7 +77,9 @@ export const BouquetScene: React.FC<BouquetSceneProps> = ({
           initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reducedMotion ? 0.2 : 0.9, delay: 0.25 }}
-          className="arabic-readable font-serif text-xl leading-[1.85] text-ivory sm:text-2xl md:text-[1.7rem]"
+          className={`arabic-readable font-serif text-xl leading-[1.85] sm:text-2xl md:text-[1.7rem] ${
+            isLight ? 'text-[#3B0D1D]' : 'text-ivory'
+          }`}
         >
           {GIFT_CONTENT.bouquet.message}
         </motion.p>

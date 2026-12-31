@@ -9,6 +9,8 @@ export type SceneId =
 
 export type QualityTier = 'high' | 'medium' | 'low';
 
+export type ThemeMode = 'dark' | 'light';
+
 export interface SceneMeta {
   index: number;
   id: SceneId;

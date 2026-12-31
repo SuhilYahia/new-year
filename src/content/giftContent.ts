@@ -160,6 +160,8 @@ export const GIFT_CONTENT = {
     letterShortcut: 'الرسالة',
     reduceMotionOn: 'تقليل الحركة: مفعّل',
     reduceMotionOff: 'تقليل الحركة',
+    switchToLight: 'الوضع الفاتح',
+    switchToDark: 'الوضع الداكن',
     previousScene: 'المشهد السابق',
     nextScene: 'المشهد التالي',
     sceneNavLabel: 'التنقل بين مشاهد الرحلة',

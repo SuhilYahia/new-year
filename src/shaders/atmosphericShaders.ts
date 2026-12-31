@@ -28,6 +28,7 @@ export const GOLDEN_DUST_VERTEX = /* glsl */ `
 `;
 
 export const GOLDEN_DUST_FRAGMENT = /* glsl */ `
+  uniform float uIsLight;
   varying float vAlpha;
   varying float vWarmth;
 
@@ -39,16 +40,27 @@ export const GOLDEN_DUST_FRAGMENT = /* glsl */ `
     float core = smoothstep(0.5, 0.06, dist);
     float glow = pow(core, 2.2);
 
-    // Blend champagne gold (#D4B483), warm ivory (#FFF5E8), and subtle rose blush (#E8B4C2)
-    vec3 gold = vec3(0.831, 0.706, 0.514);
-    vec3 ivory = vec3(1.0, 0.961, 0.910);
-    vec3 blush = vec3(0.910, 0.706, 0.761);
-    vec3 color = mix(gold, ivory, vWarmth);
+    // Dark mode: luminous champagne gold, warm ivory, subtle blush
+    vec3 goldDark = vec3(0.831, 0.706, 0.514);
+    vec3 ivoryDark = vec3(1.0, 0.961, 0.910);
+    vec3 blushDark = vec3(0.910, 0.706, 0.761);
+    vec3 colorDark = mix(goldDark, ivoryDark, vWarmth);
     if (vWarmth > 0.8) {
-      color = mix(color, blush, (vWarmth - 0.8) * 3.0);
+      colorDark = mix(colorDark, blushDark, (vWarmth - 0.8) * 3.0);
     }
 
-    gl_FragColor = vec4(color, glow * vAlpha * 0.78);
+    // Light mode: rich antique gold & soft rose-burgundy motes visible on pearl canvas
+    vec3 goldLight = vec3(0.710, 0.514, 0.255);
+    vec3 roseLight = vec3(0.651, 0.149, 0.275);
+    vec3 blushLight = vec3(0.820, 0.541, 0.608);
+    vec3 colorLight = mix(goldLight, blushLight, vWarmth);
+    if (vWarmth > 0.78) {
+      colorLight = mix(colorLight, roseLight, (vWarmth - 0.78) * 3.0);
+    }
+
+    vec3 finalColor = mix(colorDark, colorLight, uIsLight);
+    float opacityScale = mix(0.78, 0.62, uIsLight);
+    gl_FragColor = vec4(finalColor, glow * vAlpha * opacityScale);
   }
 `;
 

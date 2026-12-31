@@ -3,7 +3,20 @@ import { ANIMATION_TIMINGS } from '../config/experienceConfig';
 import { GIFT_CONTENT } from '../content/giftContent';
 import { useSystemReducedMotion } from '../hooks/useReducedMotion';
 import { audioEngine } from '../services/audioEngine';
-import type { SceneId } from '../types/experience';
+import type { SceneId, ThemeMode } from '../types/experience';
+
+const THEME_STORAGE_KEY = 'mom-2027-theme';
+
+function readInitialTheme(): ThemeMode {
+  if (typeof window === 'undefined') return 'dark';
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // Ignore storage access errors in restricted contexts
+  }
+  return 'dark';
+}
 
 interface ExperienceContextValue {
   sceneIndex: number;
@@ -14,6 +27,7 @@ interface ExperienceContextValue {
   isAudioMuted: boolean;
   audioStarted: boolean;
   reducedMotion: boolean;
+  themeMode: ThemeMode;
   revealedRoseIndices: number[];
   isEnvelopeOpened: boolean;
   replayKey: number;
@@ -24,6 +38,7 @@ interface ExperienceContextValue {
   startJourney: () => void;
   toggleAudio: () => void;
   toggleReducedMotion: () => void;
+  toggleTheme: () => void;
   revealRosePhrase: (index: number) => void;
   setEnvelopeOpened: (opened: boolean) => void;
   jumpToLetter: () => void;
@@ -36,6 +51,7 @@ const ExperienceContext = createContext<ExperienceContextValue | null>(null);
 export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const systemReducedMotion = useSystemReducedMotion();
   const [manualReducedMotion, setManualReducedMotion] = useState<boolean | null>(null);
+  const [themeMode, setThemeMode] = useState<ThemeMode>(() => readInitialTheme());
 
   const [sceneIndex, setSceneIndex] = useState<number>(0);
   const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
@@ -62,6 +78,20 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   useEffect(() => {
     audioEngine.setSceneMood(sceneId);
   }, [sceneId]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.dataset.theme = themeMode;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, themeMode);
+    } catch {
+      // Ignore storage write errors
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', themeMode === 'light' ? '#FBF2EA' : '#080609');
+    }
+  }, [themeMode]);
 
   useEffect(() => {
     const onVisibility = () => {
@@ -145,6 +175,10 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setManualReducedMotion((prev) => !(prev ?? systemReducedMotion));
   }, [systemReducedMotion]);
 
+  const toggleTheme = useCallback(() => {
+    setThemeMode((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+
   const revealRosePhrase = useCallback((index: number) => {
     setRevealedRoseIndices((prev) => (prev.includes(index) ? prev : [...prev, index]));
     if (audioEngine.started && !audioEngine.muted) {
@@ -182,6 +216,7 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       isAudioMuted,
       audioStarted,
       reducedMotion,
+      themeMode,
       revealedRoseIndices,
       isEnvelopeOpened,
       replayKey,
@@ -192,6 +227,7 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       startJourney,
       toggleAudio,
       toggleReducedMotion,
+      toggleTheme,
       revealRosePhrase,
       setEnvelopeOpened: setIsEnvelopeOpened,
       jumpToLetter,
@@ -207,6 +243,7 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       isAudioMuted,
       audioStarted,
       reducedMotion,
+      themeMode,
       revealedRoseIndices,
       isEnvelopeOpened,
       replayKey,
@@ -217,6 +254,7 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       startJourney,
       toggleAudio,
       toggleReducedMotion,
+      toggleTheme,
       revealRosePhrase,
       jumpToLetter,
       triggerPetalBurst,

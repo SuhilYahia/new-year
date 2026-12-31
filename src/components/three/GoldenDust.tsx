@@ -7,12 +7,14 @@ interface GoldenDustProps {
   count?: number;
   spread?: [number, number, number];
   reducedMotion?: boolean;
+  isLight?: boolean;
 }
 
 export const GoldenDust: React.FC<GoldenDustProps> = ({
   count = 160,
   spread = [14, 9, 10],
   reducedMotion = false,
+  isLight = false,
 }) => {
   const materialRef = useRef<THREE.ShaderMaterial>(null);
 
@@ -46,6 +48,7 @@ export const GoldenDust: React.FC<GoldenDustProps> = ({
       uTime: { value: 0 },
       uPixelRatio: { value: typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 1 },
       uSpeed: { value: reducedMotion ? 0.12 : 0.72 },
+      uIsLight: { value: isLight ? 1.0 : 0.0 },
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
@@ -56,6 +59,12 @@ export const GoldenDust: React.FC<GoldenDustProps> = ({
       materialRef.current.uniforms.uSpeed.value = reducedMotion ? 0.12 : 0.72;
     }
   }, [reducedMotion]);
+
+  useEffect(() => {
+    if (materialRef.current?.uniforms.uIsLight) {
+      materialRef.current.uniforms.uIsLight.value = isLight ? 1.0 : 0.0;
+    }
+  }, [isLight]);
 
   useEffect(() => {
     return () => {
@@ -78,7 +87,7 @@ export const GoldenDust: React.FC<GoldenDustProps> = ({
         uniforms={uniforms}
         transparent
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        blending={isLight ? THREE.NormalBlending : THREE.AdditiveBlending}
       />
     </points>
   );

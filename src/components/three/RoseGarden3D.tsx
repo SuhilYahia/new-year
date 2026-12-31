@@ -12,6 +12,7 @@ interface RoseGarden3DProps {
   detail: 'high' | 'medium';
   butterflyCount: number;
   reducedMotion: boolean;
+  isLight?: boolean;
 }
 
 export const RoseGarden3D: React.FC<RoseGarden3DProps> = ({
@@ -20,6 +21,7 @@ export const RoseGarden3D: React.FC<RoseGarden3DProps> = ({
   detail,
   butterflyCount,
   reducedMotion,
+  isLight = false,
 }) => {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const rayMatRef = useRef<THREE.ShaderMaterial>(null);
@@ -41,26 +43,32 @@ export const RoseGarden3D: React.FC<RoseGarden3DProps> = ({
 
   return (
     <group position={[0, -0.35, 0]}>
-      {/* Soft misty garden floor plane fading seamlessly into midnight fog */}
+      {/* Soft misty garden floor plane fading seamlessly into midnight/pearl fog */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.05, -0.5]} receiveShadow>
         <circleGeometry args={[12, 48]} />
-        <meshStandardMaterial color="#12090D" roughness={0.95} metalness={0.05} />
+        <meshStandardMaterial
+          color={isLight ? '#F2DFE0' : '#12090D'}
+          roughness={0.92}
+          metalness={0.03}
+        />
       </mesh>
 
       {/* Subtle volumetric champagne light shaft descending onto the centerpiece rose */}
-      <mesh position={[0, 2.2, -0.9]} rotation={[0.14, 0, 0]}>
-        <coneGeometry args={[2.9, 6.2, 32, 1, true]} />
-        <shaderMaterial
-          ref={rayMatRef}
-          vertexShader={VOLUMETRIC_RAY_VERTEX}
-          fragmentShader={VOLUMETRIC_RAY_FRAGMENT}
-          uniforms={rayUniforms}
-          transparent
-          depthWrite={false}
-          blending={THREE.AdditiveBlending}
-          side={THREE.DoubleSide}
-        />
-      </mesh>
+      {!isLight && (
+        <mesh position={[0, 2.2, -0.9]} rotation={[0.14, 0, 0]}>
+          <coneGeometry args={[2.9, 6.2, 32, 1, true]} />
+          <shaderMaterial
+            ref={rayMatRef}
+            vertexShader={VOLUMETRIC_RAY_VERTEX}
+            fragmentShader={VOLUMETRIC_RAY_FRAGMENT}
+            uniforms={rayUniforms}
+            transparent
+            depthWrite={false}
+            blending={THREE.AdditiveBlending}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+      )}
 
       {/* 8 interactive hero roses */}
       {GARDEN_ROSES.map((node) => {

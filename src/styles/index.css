@@ -9,25 +9,65 @@
   --color-champagne: #d4b483;
   --color-rosepink: #e8b4c2;
   --color-ivory: #fff5e8;
+
+  --surface-canvas: #080609;
+  --surface-gradient: radial-gradient(circle at 50% 35%, #230912 0%, #0d070b 52%, #080609 100%);
+  --text-primary: #fff5e8;
+  --vignette-bg: radial-gradient(
+    ellipse at center,
+    transparent 36%,
+    rgba(8, 6, 9, 0.62) 78%,
+    rgba(8, 6, 9, 0.9) 100%
+  );
+  --gold-shimmer-grad: linear-gradient(
+    120deg,
+    #fff5e8 0%,
+    #e8cfa6 32%,
+    #d4b483 54%,
+    #f9ebd5 78%,
+    #d4b483 100%
+  );
+}
+
+html[data-theme='light'] {
+  --surface-canvas: #fbf2ea;
+  --surface-gradient: radial-gradient(circle at 50% 32%, #fffaf4 0%, #f8eae6 56%, #f1dcd9 100%);
+  --text-primary: #3b0d1d;
+  --vignette-bg: radial-gradient(
+    ellipse at center,
+    transparent 42%,
+    rgba(232, 200, 198, 0.34) 80%,
+    rgba(198, 152, 156, 0.42) 100%
+  );
+  --gold-shimmer-grad: linear-gradient(
+    120deg,
+    #6e122b 0%,
+    #9e6e31 32%,
+    #b88948 52%,
+    #7e1733 78%,
+    #9e6e31 100%
+  );
 }
 
 @layer base {
   html {
     direction: rtl;
-    background-color: var(--color-midnight);
-    color: var(--color-ivory);
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
     font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.55s ease, color 0.45s ease;
   }
 
   body {
     margin: 0;
     min-height: 100dvh;
     overflow-x: hidden;
-    background: radial-gradient(circle at 50% 35%, #230912 0%, #0d070b 52%, #080609 100%);
-    color: var(--color-ivory);
+    background: var(--surface-gradient);
+    color: var(--text-primary);
+    transition: background 0.55s ease, color 0.45s ease;
   }
 
   :focus-visible {
@@ -72,7 +112,7 @@
 
 /* Subtle illuminated gold gradient text (safe for Arabic ligatures via full block fill) */
 .text-gold-shimmer {
-  background: linear-gradient(120deg, #fff5e8 0%, #e8cfa6 32%, #d4b483 54%, #f9ebd5 78%, #d4b483 100%);
+  background: var(--gold-shimmer-grad);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -95,10 +135,17 @@
   text-rendering: optimizeLegibility;
 }
 
-/* Subtle nocturnal grain veil */
+/* Subtle nocturnal/pearl grain veil */
 .cinematic-vignette {
-  background:
-    radial-gradient(ellipse at center, transparent 36%, rgba(8, 6, 9, 0.62) 78%, rgba(8, 6, 9, 0.9) 100%);
+  background: var(--vignette-bg);
+  transition: background 0.55s ease;
+}
+
+html[data-theme='light'] .ivory-paper-surface {
+  box-shadow:
+    0 24px 72px rgba(66, 15, 32, 0.14),
+    0 0 0 1px rgba(184, 137, 72, 0.45),
+    inset 0 0 54px rgba(190, 148, 108, 0.1);
 }
 
 /* Custom warm scrollbar for letter reading */

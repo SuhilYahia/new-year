@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { BookOpen, Moon, Sparkles, Sun, Volume2, VolumeX } from 'lucide-react';
 import { GIFT_CONTENT } from '../../content/giftContent';
 import { useExperience } from '../../context/ExperienceContext';
 
@@ -9,11 +9,21 @@ export const SafeAreaHUD: React.FC = () => {
     isAudioMuted,
     audioStarted,
     reducedMotion,
+    themeMode,
     toggleAudio,
     toggleReducedMotion,
+    toggleTheme,
     jumpToLetter,
     goToScene,
   } = useExperience();
+
+  const isLight = themeMode === 'light';
+
+  const pillBase = isLight
+    ? 'border-[#B88948]/45 bg-[#FFF9F2]/80 text-[#3B0D1D] shadow-[0_4px_18px_rgba(66,15,32,0.08)] hover:border-[#A6193C]/55 hover:bg-[#FFF5EA]'
+    : 'border-champagne/30 bg-midnight/60 text-ivory/90 hover:border-champagne/75 hover:bg-burgundy/45';
+
+  const iconAccent = isLight ? 'text-[#9E6E31]' : 'text-champagne';
 
   return (
     <>
@@ -25,12 +35,27 @@ export const SafeAreaHUD: React.FC = () => {
             onClick={toggleAudio}
             aria-label={isAudioMuted || !audioStarted ? GIFT_CONTENT.controls.unmute : GIFT_CONTENT.controls.mute}
             title={isAudioMuted || !audioStarted ? GIFT_CONTENT.controls.unmute : GIFT_CONTENT.controls.mute}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-champagne/30 bg-midnight/60 text-champagne backdrop-blur-md transition hover:border-champagne/75 hover:bg-burgundy/45"
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition ${pillBase} ${iconAccent}`}
           >
             {isAudioMuted || !audioStarted ? (
               <VolumeX className="h-4 w-4" aria-hidden="true" />
             ) : (
               <Volume2 className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isLight ? GIFT_CONTENT.controls.switchToDark : GIFT_CONTENT.controls.switchToLight}
+            title={isLight ? GIFT_CONTENT.controls.switchToDark : GIFT_CONTENT.controls.switchToLight}
+            aria-pressed={isLight}
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition ${pillBase} ${iconAccent}`}
+          >
+            {isLight ? (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Sun className="h-4 w-4" aria-hidden="true" />
             )}
           </button>
 
@@ -50,11 +75,13 @@ export const SafeAreaHUD: React.FC = () => {
             }
             className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-3 text-xs backdrop-blur-md transition ${
               reducedMotion
-                ? 'border-champagne/70 bg-burgundy/55 text-ivory'
-                : 'border-champagne/25 bg-midnight/55 text-ivory/80 hover:border-champagne/60'
+                ? isLight
+                  ? 'border-[#A6193C]/55 bg-[#A6193C]/12 text-[#5A0E24]'
+                  : 'border-champagne/70 bg-burgundy/55 text-ivory'
+                : pillBase
             }`}
           >
-            <Sparkles className="h-3.5 w-3.5 text-champagne" aria-hidden="true" />
+            <Sparkles className={`h-3.5 w-3.5 ${iconAccent}`} aria-hidden="true" />
             <span className="hidden sm:inline">{GIFT_CONTENT.controls.reduceMotionOff}</span>
           </button>
         </div>
@@ -66,9 +93,9 @@ export const SafeAreaHUD: React.FC = () => {
               type="button"
               onClick={jumpToLetter}
               aria-label={GIFT_CONTENT.awakening.skipToLetter}
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-champagne/30 bg-midnight/60 px-4 text-xs font-medium text-ivory/90 backdrop-blur-md transition hover:border-champagne/75 hover:bg-burgundy/45 sm:text-sm"
+              className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 text-xs font-medium backdrop-blur-md transition sm:text-sm ${pillBase}`}
             >
-              <BookOpen className="h-3.5 w-3.5 text-champagne" aria-hidden="true" />
+              <BookOpen className={`h-3.5 w-3.5 ${iconAccent}`} aria-hidden="true" />
               <span>{GIFT_CONTENT.controls.letterShortcut}</span>
             </button>
           )}
@@ -82,9 +109,11 @@ export const SafeAreaHUD: React.FC = () => {
       >
         <div
           className={`pointer-events-auto flex items-center gap-2 rounded-full border px-3.5 py-2 backdrop-blur-md transition-colors duration-300 ${
-            sceneIndex === 5
-              ? 'border-champagne/45 bg-midnight/85 shadow-lg'
-              : 'border-champagne/20 bg-midnight/55'
+            isLight
+              ? 'border-[#B88948]/45 bg-[#FFF9F2]/85 shadow-[0_8px_28px_rgba(66,15,32,0.12)]'
+              : sceneIndex === 5
+                ? 'border-champagne/45 bg-midnight/85 shadow-lg'
+                : 'border-champagne/20 bg-midnight/55'
           }`}
         >
           {GIFT_CONTENT.scenesMeta.map((scene) => {
@@ -103,10 +132,16 @@ export const SafeAreaHUD: React.FC = () => {
                 <span
                   className={`block rounded-full transition-all duration-300 ${
                     active
-                      ? 'h-2.5 w-5 bg-champagne shadow-[0_0_12px_rgba(212,180,131,0.65)]'
+                      ? isLight
+                        ? 'h-2.5 w-5 bg-[#A6193C] shadow-[0_0_12px_rgba(166,25,60,0.45)]'
+                        : 'h-2.5 w-5 bg-champagne shadow-[0_0_12px_rgba(212,180,131,0.65)]'
                       : visited
-                        ? 'h-2 w-2 bg-rosepink/75 group-hover:bg-champagne'
-                        : 'h-1.5 w-1.5 bg-ivory/30 group-hover:bg-ivory/65'
+                        ? isLight
+                          ? 'h-2 w-2 bg-[#B88948] group-hover:bg-[#A6193C]'
+                          : 'h-2 w-2 bg-rosepink/75 group-hover:bg-champagne'
+                        : isLight
+                          ? 'h-1.5 w-1.5 bg-[#3B0D1D]/28 group-hover:bg-[#3B0D1D]/55'
+                          : 'h-1.5 w-1.5 bg-ivory/30 group-hover:bg-ivory/65'
                   }`}
                 />
               </button>
