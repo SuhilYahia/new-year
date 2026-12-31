@@ -140,7 +140,7 @@ export const SafeAreaHUD: React.FC = () => {
                           ? 'h-2 w-2 bg-[#B88948] group-hover:bg-[#A6193C]'
                           : 'h-2 w-2 bg-rosepink/75 group-hover:bg-champagne'
                         : isLight
-                          ? 'h-1.5 w-1.5 bg-[#3B0D1D]/28 group-hover:bg-[#3B0D1D]/55'
+                          ? 'h-1.5 w-1.5 bg-[#3B0D1D]/30 group-hover:bg-[#3B0D1D]/60'
                           : 'h-1.5 w-1.5 bg-ivory/30 group-hover:bg-ivory/65'
                   }`}
                 />

@@ -36,7 +36,13 @@ export const AwakeningScene: React.FC<AwakeningSceneProps> = ({ hasWebGL }) => {
         }`}
       />
 
-      <div className="relative z-10 flex max-w-2xl flex-col items-center gap-6">
+      <div
+        className={`relative z-10 flex max-w-2xl flex-col items-center gap-6 ${
+          isLight
+            ? 'rounded-[32px] bg-[#FBF2EA]/80 px-6 py-5 backdrop-blur-[5px]'
+            : ''
+        }`}
+      >
         <motion.div
           initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
